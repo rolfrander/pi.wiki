@@ -40,3 +40,34 @@ The `RPi.GPIO`-module can read changes in input either asynchronously (calling a
         pi.cleanup()
 
 This increases a counter each time the button is pressed and prints the current value. Note that sometimes a push is counted twice, read up on [contact bounce](http://www.allaboutcircuits.com/textbook/digital/chpt-4/contact-bounce/) for the details.
+
+# Third assignment: controlling the led with the switch
+These two can be combined, letting the event-handler of the switch control the led:
+
+    import pi
+    import time
+
+    class MyButton(pi.DigitalInput):
+        def __init__(self, pin, output):
+            super(MyButton, self).__init__(pin)
+            self.i=0
+            self.output=output
+
+        def down(self):
+            self.i=self.i+1
+            self.output.toggle()
+            print self.i
+
+        def up(self):
+            pass
+
+    led = pi.DigitalOutput(18)
+    button = MyButton(22, led)
+
+    try:
+        while True:
+            time.sleep(0.01)
+
+    except KeyboardInterrupt:
+        pi.cleanup()
+
