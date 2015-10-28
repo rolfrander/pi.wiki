@@ -4,4 +4,4 @@ First I needed some electronics to connect to it. I ordered from [AdaFruit](http
 
 In my first batch I got assorted switches, leds, A/D-converters, a GPIO-expander, an NFC-reader and cables. But for actual designs I also need resistors and capacitors.
 
-Anyway, on to first task: switching a led on and off from software.
+Anyway, on to first task: [switching a led on and off from software](../Lightswitch)
