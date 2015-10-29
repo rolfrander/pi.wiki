@@ -11,14 +11,16 @@ these in some basic object orientation to make the code a bit nicer to
 work with. Using the pi-library in this project, you can control a LED
 like this:
 
-    import pi
-    import time
-    
-    led = pi.DigitalOutput(18)
-    
-    led.on()
-    time.sleep(3)
-    led.off()
+```python
+import pi
+import time
+
+led = pi.DigitalOutput(18)
+
+led.on()
+time.sleep(3)
+led.off()
+```
 
 # Second assignment: switch
 So we have output working, how about input? For reading a digital bit,
@@ -36,27 +38,29 @@ The `RPi.GPIO`-module can read changes in input either asynchronously
 (calling a function when there is a change) or synchronously (blocking
 until there is a change). This code shows the asynchronous operation:
 
-    class MyButton(pi.DigitalInput):
-        def __init__(self, pin):
-            super(MyButton, self).__init__(pin)
-            self.i=0
+```python
+class MyButton(pi.DigitalInput):
+    def __init__(self, pin):
+        super(MyButton, self).__init__(pin)
+        self.i=0
 
-        def down(self):
-            self.i=self.i+1
-            print self.i
+    def down(self):
+        self.i=self.i+1
+        print self.i
 
-        def up(self):
-            pass
+    def up(self):
+        pass
 
-    button = MyButton(22)
+button = MyButton(22)
 
-    try:
-        while True:
-            time.sleep(0.01)
+try:
+    while True:
+        time.sleep(0.01)
 
-    except KeyboardInterrupt:
-        # CTRL+C is pressed, exit cleanly
-        pi.cleanup()
+except KeyboardInterrupt:
+    # CTRL+C is pressed, exit cleanly
+    pi.cleanup()
+```
 
 This increases a counter each time the button is pressed and prints
 the current value. Note that sometimes a push is counted twice, read
@@ -67,30 +71,31 @@ for the details.
 These two can be combined, letting the event-handler of the switch
 control the led:
 
-    import pi
-    import time
+```python
+import pi
+import time
 
-    class MyButton(pi.DigitalInput):
-        def __init__(self, pin, output):
-            super(MyButton, self).__init__(pin)
-            self.i=0
-            self.output=output
+class MyButton(pi.DigitalInput):
+    def __init__(self, pin, output):
+        super(MyButton, self).__init__(pin)
+        self.i=0
+        self.output=output
 
-        def down(self):
-            self.i=self.i+1
-            self.output.toggle()
-            print self.i
+    def down(self):
+        self.i=self.i+1
+        self.output.toggle()
+        print self.i
 
-        def up(self):
-            pass
+    def up(self):
+        pass
 
-    led = pi.DigitalOutput(18)
-    button = MyButton(22, led)
+led = pi.DigitalOutput(18)
+button = MyButton(22, led)
 
-    try:
-        while True:
-            time.sleep(0.01)
+try:
+    while True:
+        time.sleep(0.01)
 
-    except KeyboardInterrupt:
-        pi.cleanup()
-
+except KeyboardInterrupt:
+    pi.cleanup()
+```
